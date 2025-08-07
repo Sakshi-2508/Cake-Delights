@@ -18,13 +18,6 @@ Welcome to **Cake Delights**, a modern and visually stunning bakery website desi
 
 ---
 
-## 🖼️ Screenshots
-
-![Hero Section](https://images.unsplash.com/photo-1578985545062-69928b1d9587)
-![Product Grid](https://images.unsplash.com/photo-1558326567-98ae2405596b)
-
----
-
 ## 🚀 Getting Started
 
 1. **Clone or Download** this repository.
@@ -61,28 +54,27 @@ Cake Website/
 - CSS3
 - JavaScript (for product filtering and cart modal)
 
----
 
-## 📬 Contact
+## 🤝 Contributing
 
-For questions, feedback, or collaboration:
-- 📧 Email: info@cakedelights.com
-- 📞 Phone: (555) 123-4567
-- 📍 Address: 123 Sweet Street, Dessert City
+We welcome contributions!
 
----
+- 🍰 Fork this repo
+- 🛠️ Make your changes
+- 📩 Submit a Pull Request
 
-## 🧁 Credits
+## 📃 License
 
-- Product and hero images from [Unsplash](https://unsplash.com/)
-- Icons from [Font Awesome](https://fontawesome.com/)
+This project is licensed under the MIT License.
 
----
+## 👨‍💻 Created by
 
-## 🏷️ License
+**Sakshi Angre** — Frontend Developer @Heatic
 
-This project is open source and free to use for personal and commercial projects.
+> 🚀 *Empowering developers to solve bugs faster, one error at a time.*
 
----
 
-Enjoy your sweet journey with Cake Delights! 🍰✨
+## 🔗 Connect with Me
+
+* GitHub: [@Sakshi-2508](https://github.com/Sakshi-2508)
+* LinkedIn: [sakshi0825](https://www.linkedin.com/in/sakshi0825/)
