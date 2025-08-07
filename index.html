@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cake Delights - Premium Bakery</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fff9f0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #f8e3cb;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #d35400;
+        }
+
+        .logo span {
+            color: #e67e22;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #e67e22;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1578985545062-69928b1d9587');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #e67e22;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #d35400;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: #d35400;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .product-categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .category-btn {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            font-size: 18px;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            color: #d35400;
+            font-weight: 600;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #d35400;
+        }
+
+        .add-to-cart {
+            background-color: #f8e3cb;
+            color: #d35400;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #e67e22;
+            color: white;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background-color: #f8e3cb;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 36px;
+            color: #d35400;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 17px;
+            color: #555;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #e67e22;
+            font-size: 14px;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 60px 0;
+            background-color: #d35400;
+            color: white;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .newsletter p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 16px;
+        }
+
+        .newsletter-form button {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 0 30px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background-color: #222;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #e67e22;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #e67e22;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: white;
+            background-color: #444;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: #e67e22;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 20px;
+            }
+
+            nav ul li {
+                margin-left: 15px;
+                margin-right: 15px;
+            }
+
+            .hero {
+                height: 400px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+
+            .newsletter-form button {
+                border-radius: 30px;
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section-title h2 {
+                font-size: 28px;
+            }
+
+            .product-categories {
+                flex-wrap: wrap;
+            }
+
+            .category-btn {
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">Cake <span>Delights</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="cart-container" style="position:relative; margin-left:20px;">
+                <span id="cart-icon" style="font-size:28px; color:#d35400; cursor:pointer;">
+                    🛒
+                </span>
+                <span id="cart-count"
+                    style="position:absolute; top:-8px; right:-8px; background:#e67e22; color:white; border-radius:50%; padding:2px 8px; font-size:14px; font-weight:bold;">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal"
+        style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.4); z-index:9999; justify-content:center; align-items:center;">
+        <div
+            style="background:white; border-radius:12px; max-width:400px; width:90vw; padding:30px 20px; box-shadow:0 8px 32px rgba(0,0,0,0.2); position:relative;">
+            <span id="close-cart"
+                style="position:absolute; top:10px; right:18px; font-size:22px; color:#d35400; cursor:pointer; font-weight:bold;">&times;</span>
+            <h2 style="color:#d35400; text-align:center; margin-bottom:18px;">Your Cart</h2>
+            <div id="cart-items"></div>
+            <div id="cart-total" style="margin-top:18px; font-size:18px; color:#333; text-align:right;"></div>
+        </div>
+    </div>
+    </div>
+    </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Delicious Cakes & Pastries</h1>
+                <p>Indulge in our handcrafted baked goods made with love and the finest ingredients</p>
+                <a href="#products" class="btn">Explore Our Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Sweet Selection</h2>
+                <p>Choose from our wide variety of freshly baked goods</p>
+            </div>
+
+            <div class="product-categories">
+                <button class="category-btn active">All</button>
+                <button class="category-btn">Cakes</button>
+                <button class="category-btn">Pastries</button>
+                <button class="category-btn">Donuts</button>
+                <button class="category-btn">Cupcakes</button>
+            </div>
+
+            <div class="product-grid">
+                <!-- Cake Product 1 -->
+                <div class="product-card" data-category="Cakes">
+                    <div class="product-img">
+                        <img src="images/Chocolate Fudge Cake.jpeg" alt="Chocolate Fudge Cake">
+                    </div>
+                    <div class="product-info">
+                        <h3>Chocolate Fudge Cake</h3>
+                        <p>Rich chocolate cake with fudge filling and chocolate ganache</p>
+                        <div class="product-price">
+                            <span class="price">$24.99</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cake Product 2 -->
+                <div class="product-card" data-category="Cakes">
+                    <div class="product-img">
+                        <img src="images/Black Forest Cake.jpeg" alt="Black Forest Cake">
+                    </div>
+                    <div class="product-info">
+                        <h3>Black Forest Cake</h3>
+                        <p>Classic German chocolate cake with cherries and whipped cream</p>
+                        <div class="product-price">
+                            <span class="price">$22.99</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cake Product 3 -->
+                <div class="product-card" data-category="Cakes">
+                    <div class="product-img">
+                        <img src="images/Vanilla Bean Cake.jpg" alt="Vanilla Bean Cake">
+                    </div>
+                    <div class="product-info">
+                        <h3>Vanilla Bean Cake</h3>
+                        <p>Moist vanilla cake layered with vanilla bean buttercream</p>
+                        <div class="product-price">
+                            <span class="price">$19.99</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cake Product 4 -->
+                <div class="product-card" data-category="Cakes">
+                    <div class="product-img">
+                        <img src="images/lemon drizzle.jpeg" alt="Lemon Drizzle Cake">
+                    </div>
+                    <div class="product-info">
+                        <h3>Lemon Drizzle Cake</h3>
+                        <p>Light lemon sponge with tangy lemon glaze</p>
+                        <div class="product-price">
+                            <span class="price">$17.99</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cake Product 5 -->
+                <div class="product-card" data-category="Cakes">
+                    <div class="product-img">
+                        <img src="images/Carrot cake.jpeg" alt="Carrot Cake">
+                    </div>
+                    <div class="product-info">
+                        <h3>Carrot Cake</h3>
+                        <p>Spiced carrot cake with walnuts and cream cheese frosting</p>
+                        <div class="product-price">
+                            <span class="price">$20.99</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cake Product 6 -->
+                <div class="product-card" data-category="Cakes">
+                    <div class="product-img">
+                        <img src="images/Strawberry Shortcake.jpg" alt="Strawberry Shortcake">
+                    </div>
+                    <div class="product-info">
+                        <h3>Strawberry Shortcake</h3>
+                        <p>Layers of sponge cake, whipped cream, and fresh strawberries</p>
+                        <div class="product-price">
+                            <span class="price">$21.99</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card" data-category="Pastries">
+                    <div class="product-img">
+                        <img src="images/Butter Croissant.jpeg" alt="Croissant">
+                    </div>
+                    <div class="product-info">
+                        <h3>Butter Croissant</h3>
+                        <p>Flaky, buttery French croissant made with premium butter</p>
+                        <div class="product-price">
+                            <span class="price">$3.50</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card" data-category="Donuts">
+                    <div class="product-img">
+                        <img src="images/Assorted Donuts.jpg" alt="Donuts">
+                    </div>
+                    <div class="product-info">
+                        <h3>Assorted Donuts</h3>
+                        <p>Box of 6 freshly made donuts with various toppings</p>
+                        <div class="product-price">
+                            <span class="price">$12.99</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card" data-category="Pastries">
+                    <div class="product-img">
+                        <img src="images/Mixed Fruit Tart.jpeg" alt="Fruit Tart">
+                    </div>
+                    <div class="product-info">
+                        <h3>Mixed Fruit Tart</h3>
+                        <p>Buttery crust filled with pastry cream and fresh seasonal fruits</p>
+                        <div class="product-price">
+                            <span class="price">$6.99</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card" data-category="Cupcakes">
+                    <div class="product-img">
+                        <img src="images/Red Velvet Cupcakes.jpeg" alt="Red Velvet Cupcakes">
+                    </div>
+                    <div class="product-info">
+                        <h3>Red Velvet Cupcakes</h3>
+                        <p>Classic red velvet cupcakes with cream cheese frosting</p>
+                        <div class="product-price">
+                            <span class="price">$14.99</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card" data-category="Cakes">
+                    <div class="product-img">
+                        <img src="images/New York Cheesecake.jpeg" alt="Cheesecake">
+                    </div>
+                    <div class="product-info">
+                        <h3>New York Cheesecake</h3>
+                        <p>Creamy classic cheesecake with strawberry topping</p>
+                        <div class="product-price">
+                            <span class="price">$18.99</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card" data-category="Pastries">
+                    <div class="product-img">
+                        <img src="images/French Macarons.jpeg" alt="Macarons">
+                    </div>
+                    <div class="product-info">
+                        <h3>French Macarons</h3>
+                        <p>Box of 12 delicate French macarons in assorted flavors</p>
+                        <div class="product-price">
+                            <span class="price">$16.50</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card" data-category="Donuts">
+                    <div class="product-img">
+                        <img src="images/Cinnamon Rolls.jpeg" alt="Cinnamon Rolls">
+                    </div>
+                    <div class="product-info">
+                        <h3>Cinnamon Rolls</h3>
+                        <p>Soft, gooey cinnamon rolls with cream cheese icing</p>
+                        <div class="product-price">
+                            <span class="price">$8.99</span>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1607478900766-efe13248b125" alt="Bakery Interior">
+                </div>
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>Founded in 2010, Cake Delights began as a small family-owned bakery with a passion for creating
+                        delicious, high-quality baked goods. What started as a humble storefront has grown into a
+                        beloved local institution known for our artisanal approach to baking.</p>
+                    <p>We use only the finest ingredients - locally sourced when possible - and traditional techniques
+                        to create our cakes, pastries, and other sweet treats. Every item is made fresh daily by our
+                        team of skilled bakers.</p>
+                    <p>At Cake Delights, we believe that great baking is equal parts art and science, and we pour our
+                        hearts into every creation that leaves our kitchen.</p>
+                    <a href="#contact" class="btn">Visit Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Customers Say</h2>
+                <p>Don't just take our word for it - hear from our happy customers</p>
+            </div>
+
+            <div class="testimonial-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>"The chocolate cake from Cake Delights was the highlight of my daughter's birthday party. It
+                            was moist, rich, and absolutely delicious. Everyone asked where we got it!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Sarah J.">
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Regular Customer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>"I order donuts from Cake Delights every Friday for my office. They're always fresh,
+                            creative, and disappear within minutes. The staff is incredibly friendly too!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael T.">
+                        </div>
+                        <div class="author-info">
+                            <h4>Michael Thompson</h4>
+                            <p>Office Manager</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>"As a French expat, I'm very particular about pastries. Cake Delights' croissants are the
+                            closest I've found to authentic Parisian quality outside of France."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Claire D.">
+                        </div>
+                        <div class="author-info">
+                            <h4>Claire Dubois</h4>
+                            <p>Food Blogger</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Join Our Sweet Community</h2>
+            <p>Subscribe to our newsletter to receive updates on new products, special offers, and baking tips!</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Cake Delights</h3>
+                    <p>Bringing joy through delicious baked goods since 2010. Our commitment to quality and tradition
+                        makes every bite special.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f">f</i></a>
+                        <a href="#"><i class="fab fa-instagram">i</i></a>
+                        <a href="#"><i class="fab fa-twitter">t</i></a>
+                        <a href="#"><i class="fab fa-pinterest">p</i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Menu</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Products</h3>
+                    <ul>
+                        <li><a href="#">Cakes</a></li>
+                        <li><a href="#">Pastries</a></li>
+                        <li><a href="#">Donuts</a></li>
+                        <li><a href="#">Cupcakes</a></li>
+                        <li><a href="#">Seasonal Specials</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>123 Sweet Street, Dessert City</li>
+                        <li>Phone: (555) 123-4567</li>
+                        <li>Email: info@cakedelights.com</li>
+                        <li>Hours: Mon-Sat 7am-7pm</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 Cake Delights. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Product filtering and cart modal script
+        document.addEventListener('DOMContentLoaded', function () {
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const productCards = document.querySelectorAll('.product-card');
+            const cartCount = document.getElementById('cart-count');
+            const cartIcon = document.getElementById('cart-icon');
+            const cartModal = document.getElementById('cart-modal');
+            const closeCart = document.getElementById('close-cart');
+            const cartItemsDiv = document.getElementById('cart-items');
+            const cartTotalDiv = document.getElementById('cart-total');
+            let cart = [];
+
+            // Filtering
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const selected = this.textContent.trim();
+                    productCards.forEach(card => {
+                        if (selected === 'All' || card.getAttribute('data-category') === selected) {
+                            card.style.display = '';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Add to Cart
+            document.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const card = this.closest('.product-card');
+                    const name = card.querySelector('h3').textContent;
+                    const price = parseFloat(card.querySelector('.price').textContent.replace('$', ''));
+                    const img = card.querySelector('img').getAttribute('src');
+                    // Check if already in cart
+                    const found = cart.find(item => item.name === name);
+                    if (found) {
+                        found.qty++;
+                    } else {
+                        cart.push({ name, price, img, qty: 1 });
+                    }
+                    updateCartCount();
+                });
+            });
+
+            function updateCartCount() {
+                let totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+                cartCount.textContent = totalQty;
+                cartCount.style.display = totalQty > 0 ? 'inline-block' : 'none';
+            }
+
+            // Show cart modal
+            cartIcon.addEventListener('click', function () {
+                renderCart();
+                cartModal.style.display = 'flex';
+            });
+
+            // Close cart modal
+            closeCart.addEventListener('click', function () {
+                cartModal.style.display = 'none';
+            });
+
+            // Render cart items
+            function renderCart() {
+                if (cart.length === 0) {
+                    cartItemsDiv.innerHTML = '<p style="text-align:center; color:#888;">Your cart is empty.</p>';
+                    cartTotalDiv.textContent = '';
+                    return;
+                }
+                let html = '<ul style="list-style:none; padding:0;">';
+                let total = 0;
+                cart.forEach(item => {
+                    total += item.price * item.qty;
+                    html += `<li style="display:flex; align-items:center; margin-bottom:14px;">
+                        <img src="${item.img}" alt="${item.name}" style="width:48px; height:48px; border-radius:8px; object-fit:cover; margin-right:12px;">
+                        <span style="flex:1; color:#d35400; font-weight:600;">${item.name}</span>
+                        <span style="color:#333;">$${item.price.toFixed(2)} x ${item.qty}</span>
+                    </li>`;
+                });
+                html += '</ul>';
+                cartItemsDiv.innerHTML = html;
+                cartTotalDiv.textContent = 'Total: $' + total.toFixed(2);
+            }
+        });
+    </script>
+</body>
+
+</html>
